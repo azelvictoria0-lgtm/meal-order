@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fast Meal G4</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body { background:#f8f9fa; font-family: Arial, sans-serif; }
+.navbar { background: linear-gradient(45deg,#d32f2f,#b71c1c); }
+.navbar-brand,.nav-link { color:white!important; cursor:pointer; }
+.card img { height:160px; object-fit:cover; border-radius:8px; }
+.btn-main { background:#d32f2f; color:white; }
+.btn-main:hover { background:#b71c1c; }
+.hidden { display:none; }
+.receipt { background:white; padding:20px; border-radius:10px; }
+section { min-height:70vh; }
+footer a:hover { text-decoration:underline; }
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand fw-bold" onclick="showSection('menu')">🍗 Fast Meal G4</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" onclick="showSection('menu')">Menu</a></li>
+<li class="nav-item"><a class="nav-link" onclick="showSection('cart')">Cart 🛒</a></li>
+<li class="nav-item"><a class="nav-link" onclick="showSection('about')">About</a></li>
+<li class="nav-item"><span class="nav-link text-warning fw-bold" id="userDisplay"></span></li>
+<li class="nav-item"><a class="nav-link text-danger" onclick="logout()">Logout</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- LOGIN -->
+<section id="login" class="container my-5">
+<h3>Login</h3>
+<input id="loginUser" class="form-control mb-2" placeholder="Username">
+<input id="loginPass" type="password" class="form-control mb-2" placeholder="Password">
+<button class="btn btn-main" onclick="login()">Login</button>
+<button class="btn btn-secondary" onclick="showSection('signup')">Sign Up</button>
+</section>
+
+<!-- SIGN UP -->
+<section id="signup" class="container my-5 hidden">
+<h3>Sign Up</h3>
+<input id="signUser" class="form-control mb-2" placeholder="Username">
+<input id="signPass" type="password" class="form-control mb-2" placeholder="Password">
+<button class="btn btn-main" onclick="signup()">Create Account</button>
+<button class="btn btn-secondary" onclick="showSection('login')">Back</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="container my-5 hidden">
+<h3>About</h3>
+<p class="lead">Website Project of <strong>GROUP 4</strong></p>
+<ul>
+<li>Ronquillo, Queency May</li>
+<li>Salopesa, Paolo Jokos A</li>
+<li>Miguel, Kemberly A</li>
+<li>Estipona, Jimuel</li>
+<li>Riego, Jerome</li>
+<li>Victoria, Azel</li>
+<li>Sigday, Chernobyll</li>
+<li>Aurin, Alfie</li>
+<li>Martinez, Xyryl</li>
+</ul>
+<p><strong>Submitted to:</strong> Ma'am Huryettha D. Marasigan</p>
+<p><em>All food images are sourced from Unsplash (free, royalty-free) for demonstration purposes. © Unsplash contributors.</em></p>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="container my-4 hidden">
+<h3>Welcome to Fast Meal G4 🍽️</h3>
+<p class="text-muted">Choose your favorite meals</p>
+
+<h4>Meals</h4>
+<div class="row g-3" id="mealList"></div>
+
+<h4 class="mt-4">Drinks</h4>
+<div class="row g-3" id="drinkList"></div>
+
+<h4 class="mt-4">Desserts</h4>
+<div class="row g-3" id="dessertList"></div>
+</section>
+
+<!-- CART -->
+<section id="cart" class="container my-5 hidden">
+<h3>Your Cart</h3>
+<div id="cartItems"></div>
+<h5>Total: ₱<span id="total">0</span></h5>
+<input id="address" class="form-control my-2" placeholder="Delivery Address">
+<button class="btn btn-main" onclick="checkout()">Place Order</button>
+<button class="btn btn-danger" onclick="cancelOrder()">Cancel Order</button>
+</section>
+
+<!-- RECEIPT -->
+<section id="receipt" class="container my-5 hidden">
+<div class="receipt">
+<h3>Order Receipt</h3>
+<p><strong>Customer:</strong> <span id="custName"></span></p>
+<p><strong>Address:</strong> <span id="custAddress"></span></p>
+<hr>
+<div id="receiptItems"></div>
+<hr>
+<h5>Total Paid: ₱<span id="receiptTotal"></span></h5>
+<p class="text-success fw-bold">Thank you for your order 🇵🇭</p>
+<button class="btn btn-main" onclick="showSection('menu')">Order Again</button>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-light mt-5">
+<div class="container py-4">
+<div class="row">
+<div class="col-md-4">
+<h5 class="fw-bold">🍗 Fast Meal G4</h5>
+<p>Fast, affordable meals, and delicious.</p>
+</div>
+<div class="col-md-4">
+<h5>Quick Links</h5>
+<ul class="list-unstyled">
+<li><a class="text-light" onclick="showSection('menu')">Menu</a></li>
+<li><a class="text-light" onclick="showSection('cart')">Cart</a></li>
+<li><a class="text-light" onclick="showSection('about')">About</a></li>
+</ul>
+</div>
+<div class="col-md-4">
+<h5>Contact</h5>
+<p>Email: fastmealG4@gmail.com</p>
+<p>Phone: +63 993 526 0889</p>
+</div>
+</div>
+<hr class="border-secondary">
+<p class="text-center mb-0">© 2026 Fast Meal | Group 4</p>
+</div>
+</footer>
+
+<script>
+let cart=[], total=0, currentUser="";
+
+const meals=[
+{name:"Chicken Meal",price:120,img:"https://source.unsplash.com/400x250/?chicken,meal"},
+{name:"Burger Steak",price:95,img:"https://source.unsplash.com/400x250/?burger,steak"},
+{name:"Spaghetti",price:85,img:"https://source.unsplash.com/400x250/?spaghetti"},
+{name:"Fried Chicken",price:110,img:"https://source.unsplash.com/400x250/?fried,chicken"},
+{name:"Beef Tapa",price:130,img:"https://source.unsplash.com/400x250/?beef,tapa"}
+];
+
+const drinks=[
+{name:"Soft Drink",price:40,img:"https://source.unsplash.com/400x250/?soda,drink"},
+{name:"Iced Tea",price:35,img:"https://source.unsplash.com/400x250/?iced,tea"},
+{name:"Lemonade",price:30,img:"https://source.unsplash.com/400x250/?lemonade"},
+{name:"Milk Tea",price:60,img:"https://source.unsplash.com/400x250/?milk,tea"},
+{name:"Coffee",price:50,img:"https://source.unsplash.com/400x250/?coffee"}
+];
+
+const desserts=[
+{name:"Ice Cream",price:50,img:"https://source.unsplash.com/400x250/?ice,cream"},
+{name:"Chocolate Cake",price:70,img:"https://source.unsplash.com/400x250/?chocolate,cake"},
+{name:"Leche Flan",price:65,img:"https://source.unsplash.com/400x250/?flan"},
+{name:"Brownies",price:55,img:"https://source.unsplash.com/400x250/?brownie"},
+{name:"Fruit Salad",price:60,img:"https://source.unsplash.com/400x250/?fruit,salad"}
+];
+
+function showSection(id){
+document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+}
+
+function signup(){
+if(!signUser.value||!signPass.value)return alert("Fill all fields");
+if(localStorage.getItem(signUser.value))return alert("User exists");
+localStorage.setItem(signUser.value,signPass.value);
+alert("Account created");
+showSection("login");
+}
+
+function login(){
+if(localStorage.getItem(loginUser.value)===loginPass.value){
+currentUser=loginUser.value;
+userDisplay.innerText="👤 "+currentUser;
+showSection("menu");
+}else alert("Invalid login");
+}
+
+function logout(){
+currentUser=""; userDisplay.innerText=""; cart=[];
+updateCart(); showSection("login");
+}
+
+function addToCart(name,price){
+let i=cart.find(x=>x.name===name);
+i?i.qty++:cart.push({name,price,qty:1});
+updateCart();
+}
+
+function updateCart(){
+cartItems.innerHTML=""; total=0;
+cart.forEach((i,n)=>{
+total+=i.price*i.qty;
+cartItems.innerHTML+=`
+<div class="card p-2 mb-2">
+<strong>${i.name}</strong>
+<p>₱${i.price} x ${i.qty}</p>
+<button class="btn btn-sm btn-secondary" onclick="changeQty(${n},-1)">-</button>
+<button class="btn btn-sm btn-secondary" onclick="changeQty(${n},1)">+</button>
+<button class="btn btn-sm btn-danger" onclick="removeItem(${n})">Remove</button>
+</div>`;
+});
+document.getElementById("total").innerText=total;
+}
+
+function changeQty(i,v){ cart[i].qty+=v; if(cart[i].qty<=0)cart.splice(i,1); updateCart(); }
+function removeItem(i){ cart.splice(i,1); updateCart(); }
+function cancelOrder(){ cart=[]; updateCart(); alert("Order canceled"); }
+
+function checkout(){
+if(!address.value)return alert("Enter address");
+custName.innerText=currentUser;
+custAddress.innerText=address.value;
+receiptItems.innerHTML=cart.map(i=>`<p>${i.name} x ${i.qty} = ₱${i.price*i.qty}</p>`).join("");
+receiptTotal.innerText=total;
+cart=[]; updateCart(); address.value="";
+showSection("receipt");
+}
+
+function loadMenu(list,id){
+document.getElementById(id).innerHTML=list.map(i=>`
+<div class="col-md-4">
+<div class="card p-2">
+<img src="${i.img}" alt="${i.name}">
+<h5 class="mt-2">${i.name}</h5>
+<p>₱${i.price}</p>
+<button class="btn btn-main w-100" onclick="addToCart('${i.name}',${i.price})">Add</button>
+</div>
+</div>`).join("");
+}
+
+loadMenu(meals,"mealList");
+loadMenu(drinks,"drinkList");
+loadMenu(desserts,"dessertList");
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
